@@ -3,7 +3,8 @@ CDCF configures applications at startup using an cdcf_config or a user-defined s
 # Define Config Struct in Code
 The following code example how to define the config struct in code
 
-`class test_config :public cdcf_config{
+```C++
+class test_config :public cdcf_config{
 
 public:
     uint16_t my_port = 0;
@@ -16,31 +17,36 @@ public:
                 .add(my_host, "host,H", "set node (ignored in server mode)")
                 .add(my_server_mode, "server-mode,s", "enable server mode");
     }
-};`
+};
+```
 
 In this example, my_port, my_host, my_server_mode is user-defined config data.
 We create a new “global” category in custom_options_}. Each following call to add then appends individual options to the category. The first argument to add is the associated variable. The second argument is the name for the parameter, optionally suffixed with a comma-separated single-character short name. The short name is only considered for CLI parsing and allows users to abbreviate commonly used option names. The third and final argument to add is a help text.
 
-#Input Config value by CLI
+# Input Config value by CLI
 The following cli example show how to input the config defined in previous chapter via cli 
 
-`test_program --port=8088 --host=localhost666 --server-mode`
+```shell
+test_program --port=8088 --host=localhost666 --server-mode
+```
 
 --server-mode is bool type data, so we need not give it a value. if cli parameters have "--server-mode" mean it is true value, otherwise it's false.
 
 We also can use cli in short parameters as below:
 
-`test_program -p 8088 -H localhost666  -s`
+```shell
+test_program -p 8088 -H localhost666  -s
+```
 
-#Input Config Value by INI File
-`
+# Input Config Value by INI File
+The following ini file content example show how to input the config defined in previous chapter via int file 
+```ini
 [global]
 port=8089
 host="localhost111"
 server-mode=true
-`
+```
 
-> > 
 
 
 
