@@ -1,0 +1,1 @@
+# Define Config Struct in Code
