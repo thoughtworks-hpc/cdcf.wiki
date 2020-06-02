@@ -8,7 +8,7 @@ Log is in the following format:
 
 ## Logger Creation
 
-###Basic logger creation:
+### Basic logger creation:
 
 The module name is a unique identification for a certain logger, when you define multiple loggers with the same module name in  an application, they share the first initialized logger and write to the same log file.
 
@@ -22,7 +22,7 @@ Logger initialize this way has not limit on its log file size.
 auto logger = std::make_shared<cdcf::Logger>("actor_system", "/tmp/actor_system.log");
 ```
 
-###Rotating logger creation:
+### Rotating logger creation:
 
 When the max file size is reached, close the file, rename it, and create a new file, the number of new file that can be created is limited by the log file number.
 
