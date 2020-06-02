@@ -10,6 +10,12 @@ Log is in the following format:
 
 ###Basic logger creation:
 
+The module name is a unique identification for a certain logger, when you define multiple loggers with the same module name in  an application, they share the first initialized logger and write to the same log file.
+
+```c++
+auto logger = std::make_shared<cdcf::Logger>("module_name");
+```
+
 Logger initialize this way has not limit on its log file size.
 
 ```c++
