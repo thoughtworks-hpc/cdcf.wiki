@@ -61,8 +61,8 @@ logger->SetLevel("error");
 The logger use the [fmt](https://github.com/fmtlib/fmt) formatting library
 
 ```c++
-logger->Info("detect node {}:{} up.", "127.0.0.1", 55555);
-// [2020-6-3 23:46:59.678] [actor_system] [info] detect node 127.0.0.1:55555 up
+logger->Debug("detect node {}:{} up.", "127.0.0.1", 55555);
+// [2020-6-3 23:46:59.678] [actor_system] [debug] detect node 127.0.0.1:55555 up
 ```
 
 ### File Name and Line Number
@@ -72,7 +72,7 @@ Use the following form to add file name and line number to the log:
 Note the first argument should be a (smart) pointer to the logger.
 
 ```c++
-CDCF_LOGGER_INFO(logger, "a bug");
-// [2020-6-3 23:46:59.678] [actor_system] [info] /cdcf/logger.cc:32: a bug
+CDCF_LOGGER_DEBUG(logger, "a bug");
+// [2020-6-3 23:46:59.678] [actor_system] [debug] /cdcf/logger.cc:32: a bug
 ```
 
