@@ -36,7 +36,7 @@ auto logger = std::make_shared<cdcf::Logger>("actor_system", "/tmp/actor_system.
 
 ### Log Level
 
-The logger has the following log level:
+The logger has the following log levels:
 
 ```
 "trace", "debug", "info", "warning", "error", "critical", "off"
@@ -47,6 +47,13 @@ Use certain function like 'Info' to log in that level:
 ```c++
 logger->Info("Hello World");
 // [2020-6-3 23:46:59.678] [actor_system] [info] Hello World
+```
+
+To change log level of the logger:
+
+```c++
+logger->SetLevel("error");
+// Now the logger will only write "error" and "critical" log
 ```
 
 ### Message Formatting
@@ -62,10 +69,10 @@ logger->Info("detect node {}:{} up.", "127.0.0.1", 55555);
 
 Use the following form to add file name and line number to the log:
 
-Note the first argument should be a pointer to the logger.
+Note the first argument should be a (smart) pointer to the logger.
 
 ```c++
-CDCF_LOGGER_INFO(logger, "Failure Occurred");
-// [2020-6-3 23:46:59.678] [actor_system] [info] /cdcf/logger.cc:32: Failure Occurred
+CDCF_LOGGER_INFO(logger, "a bug");
+// [2020-6-3 23:46:59.678] [actor_system] [info] /cdcf/logger.cc:32: a bug
 ```
 
