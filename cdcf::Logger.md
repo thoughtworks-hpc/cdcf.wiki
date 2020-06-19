@@ -16,7 +16,7 @@ The module name is a unique identification for a certain logger, when you define
 auto logger = std::make_shared<cdcf::Logger>("module_name");
 ```
 
-Logger initialize this way has not limit on its log file size.
+Logger initialize this way has no limitation on its log file size.
 
 ```c++
 auto logger = std::make_shared<cdcf::Logger>("actor_system", "/tmp/actor_system.log");
