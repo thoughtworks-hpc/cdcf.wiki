@@ -195,7 +195,7 @@ CAF_TEST_FIXTURE_SCOPE_END()
 
 在写测试的同时也重构了之前 杨辉三角 demo的 代码，使之便于测试。
 
-`auto yanghui_actor = sys.spawn(yanghui, counter);`  最初的yanghui actor 依赖于计算杨辉三角的方法 yanghui， 和一个管理 actor 通讯的类 counter。 
+`auto yanghui_actor = sys.spawn(yanghui, counter);`  最初的yanghui actor 依赖于计算杨辉三角的方法 yanghui， 和一个依赖远端集群的类 counter。 
 
 重构的核心思路是 在 counter 之上写了一个接口， 将 yanghui 方法中使用 counter 的地方转换为 使用 接口。 这样在 测试的时候，就可以 fake 一个实现该接口的 test_counter，模拟 counter 的功能，便于本地做单元测试。 因为 counter 内部实现依赖远端 actor 集群，做测试时，不希望启动集群，所以需要 fake 一个 counter 模拟远端集群返回的消息。
 
