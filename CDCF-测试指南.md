@@ -16,7 +16,7 @@
 
 // 公用的数据域
 namespace { 
-	struct fixture {}; 
+  struct fixture {}; 
 } // namespace 
 
 // 将 测试组 和 fixture 通用数据关联, 此例中 fixture 没有实际数据
@@ -24,10 +24,10 @@ CAF_TEST_FIXTURE_SCOPE(math_tests, fixture)
 
 
 CAF_TEST(divide) {
-CAF_CHECK(1 / 1 == 0);   // 失败 CAF_CHECK 失败不会终止测试
-CAF_CHECK(2 / 2 == 1);   // 通过
-CAF_REQUIRE(3 + 3 == 5); // 注意 这里的 REQUIRE 失败，将会终止测试
-CAF_CHECK(4 - 4 == 0);   // 无法到达的测试，因为上一个 REQUIRE 失败了
+  CAF_CHECK(1 / 1 == 0);   // 失败 CAF_CHECK 失败不会终止测试
+  CAF_CHECK(2 / 2 == 1);   // 通过
+  CAF_REQUIRE(3 + 3 == 5); // 注意 这里的 REQUIRE 失败，将会终止测试
+  CAF_CHECK(4 - 4 == 0);   // 无法到达的测试，因为上一个 REQUIRE 失败了
 }
 
 CAF_TEST_FIXTURE_SCOPE_END()
@@ -65,8 +65,8 @@ CAF_TEST(simple actor test) {
       CAF_CHECK(r == 7);
     },
     [&](caf::error& err) {
-    // 一旦收到错误消息 CAF_FALL 将打印错误消息并且停止测试
-    CAF_FAIL(sys.render(err)); 
+      // 一旦收到错误消息 CAF_FALL 将打印错误消息并且停止测试
+      CAF_FAIL(sys.render(err)); 
     });
 } 
 
