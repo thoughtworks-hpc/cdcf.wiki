@@ -1,5 +1,3 @@
-# CDCF测试指南
-
 基于 CAF 测试框架，基本概念有：
 
 - Checks  检察断言语句，返回一个 布尔值
@@ -35,7 +33,6 @@ CAF_CHECK(4 - 4 == 0); // 无法到达的测试，因为上一个 REQUIRE 失败
 CAF_TEST_FIXTURE_SCOPE_END()
 ```
 
-<div STYLE="page-break-after: always;"></div>
 
 ## Demo2 测试单个Actor
 
