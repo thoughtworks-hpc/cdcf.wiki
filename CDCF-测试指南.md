@@ -38,11 +38,11 @@ CAF_TEST_FIXTURE_SCOPE_END()
 
 ```c++
 namespace {
-	struct fixture { 
+struct fixture { 
     caf::actor_system_config cfg; 
     caf::actor_system sys; 
     caf::scoped_actor self;
-		fixture() : sys(cfg), self(sys) {}
+    fixture() : sys(cfg), self(sys) {}
   };
   
   caf::behavior adder() { 
@@ -57,8 +57,8 @@ namespace {
 CAF_TEST_FIXTURE_SCOPE(actor_tests, fixture)
 
 CAF_TEST(simple actor test) {
-	// 定义 待测的 actor
-	auto aut = self->spawn(adder); 
+  // 定义 待测的 actor
+  auto aut = self->spawn(adder); 
   self->request(aut, caf::infinite, 3, 4).receive(
     [=](int r) {
       // 检测返回值
