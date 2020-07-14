@@ -22,12 +22,12 @@ namespace {
 // 将 测试组 和 fixture 通用数据关联, 此例中 fixture 没有实际数据
 CAF_TEST_FIXTURE_SCOPE(math_tests, fixture)
 
-// 
+
 CAF_TEST(divide) {
-CAF_CHECK(1 / 1 == 0); // 失败 CAF_CHECK 失败不会终止测试
-CAF_CHECK(2 / 2 == 1); // 通过
+CAF_CHECK(1 / 1 == 0);   // 失败 CAF_CHECK 失败不会终止测试
+CAF_CHECK(2 / 2 == 1);   // 通过
 CAF_REQUIRE(3 + 3 == 5); // 注意 这里的 REQUIRE 失败，将会终止测试
-CAF_CHECK(4 - 4 == 0); // 无法到达的测试，因为上一个 REQUIRE 失败了
+CAF_CHECK(4 - 4 == 0);   // 无法到达的测试，因为上一个 REQUIRE 失败了
 }
 
 CAF_TEST_FIXTURE_SCOPE_END()
@@ -52,7 +52,7 @@ namespace {
       } 
     };
   }
-} // namespace 
+}
 
 CAF_TEST_FIXTURE_SCOPE(actor_tests, fixture)
 
@@ -119,14 +119,14 @@ struct ping_pong_fixture : test_coordinator_fixture<> {
   }
 };
 
-} // namespace
+}
 
 CAF_TEST_FIXTURE_SCOPE(ping_pong_tests, ping_pong_fixture)
 
 CAF_TEST(three pings) {
   // 创建 ping actor.
   auto ping_actor = sys.spawn(ping, pong_actor, 3);
-  // 	启动 shced
+  // 启动 shced
   sched.run_once();
   // 测试 ping pong actor 的通信.
   expect((ping_atom, int), from(ping_actor).to(pong_actor).with(_, 3));
@@ -143,7 +143,6 @@ CAF_TEST_FIXTURE_SCOPE_END()
 
 ```
 
-<div STYLE="page-break-after: always;"></div>
 
 ## Demo4 集成到杨辉三角 - worker actor 测试
 
@@ -213,11 +212,9 @@ struct fixture {
   caf::actor_system_config cfg;
   caf::actor_system sys;
   caf::scoped_actor self;
-  fixture() : sys(cfg), self(sys) {
-    // nop
-  }
+  fixture() : sys(cfg), self(sys) {}
 };
-}  // namespace
+}  
 
 std::vector<std::vector<int>> kYanghuiTestData = {
     {5},
@@ -285,8 +282,6 @@ int FakeCounter::Compare(std::vector<int> numbers, int& min) {
 
 
 
-<div STYLE="page-break-after: always;"></div>
-
 ## Demo6 集成到杨辉三角 - 多 actor 间通讯测试
 
 CAF 的测试文档本身写的内容简略，略过了很多细节，且本身开发不算完善，所以这次 Demo 使用了一个 重新写的 简化版 杨辉三角，而没有直接集成到原有的 yanghui demo 中，简化版的杨辉详见 yanghui_simple_actor.h 和 simple_counter.h，以下仅展示测试代码：
@@ -340,8 +335,7 @@ struct yanghui_fixture : test_coordinator_fixture<config> {
     //run();
   }
 };
-
-}  // namespace
+} 
 
 //  三层杨辉数据
 std::vector<std::vector<int>> kYanghuiTestData = {{5}, {7, 8}, {2, 1, 4}};
@@ -380,31 +374,25 @@ CAF_TEST(yanghui interact) {
   *  expect 的中间请求过多，且在测试里全写出来也不直观，不易理解，所以 重新写了一个简化版的 yanghui 
   *  demo 专门来做这个 多节点的测试 展示。
   */
-  expect((std::vector<std::vector<int>>),
-         from(test_init).to(yanghui_count_path_).with(kYanghuiTestData));
+  expect((std::vector<std::vector<int>>),from(test_init).to(yanghui_count_path_).with(kYanghuiTestData));
   expect((int), from(yanghui_count_path_).to(yanghui_count_path_).with(1));
   expect((int, int, int), from(yanghui_count_path_).to(counter_).with(5, 7, 0));
   expect((int, int), from(counter_).to(yanghui_count_path_).with(12, 0));
   expect((int, int, int), from(yanghui_count_path_).to(counter_).with(5, 8, 1));
   expect((int, int), from(counter_).to(yanghui_count_path_).with(13, 1));
   expect((int), from(yanghui_count_path_).to(yanghui_count_path_).with(2));
-  expect((int, int, int),
-         from(yanghui_count_path_).to(counter_).with(12, 2, 0));
+  expect((int, int, int),from(yanghui_count_path_).to(counter_).with(12, 2, 0));
   expect((int, int), from(counter_).to(yanghui_count_path_).with(14, 0));
-  expect((int, int, int, int),
-         from(yanghui_count_path_).to(counter_).with(12, 13, 1, 1));
+  expect((int, int, int, int),from(yanghui_count_path_).to(counter_).with(12, 13, 1, 1));
   expect((int, int), from(counter_).to(yanghui_count_path_).with(13, 1));
-  expect((int, int, int),
-         from(yanghui_count_path_).to(counter_).with(13, 4, 2));
+  expect((int, int, int),from(yanghui_count_path_).to(counter_).with(13, 4, 2));
   expect((int, int), from(counter_).to(yanghui_count_path_).with(17, 2));
   expect((int), from(yanghui_count_path_).to(yanghui_count_path_).with(3));
-  expect((std::vector<int>), from(yanghui_count_path_)
-                                 .to(yanghui_get_min_)
-                                 .with(std::vector<int>{14, 13, 17}));
-	/*
-	*  需要注意的是， expect( ... with( )) with 里面判断 参数是否是所期望的 参数时，
-	*  用的是 == 所以当 传入自定义类型时，要重载 ==， 使之能达到预期的效果
-	*/
+  expect((std::vector<int>), from(yanghui_count_path_).to(yanghui_get_min_).with(std::vector<int>{14, 13, 17}));
+  /*
+  *  需要注意的是， expect( ... with( )) with 里面判断 参数是否是所期望的 参数时，
+  *  用的是 == 所以当 传入自定义类型时，要重载 ==， 使之能达到预期的效果
+  */
   NumberCompareData number_compare;
   number_compare.numbers = {14, 13, 17};
   number_compare.index = 0;
