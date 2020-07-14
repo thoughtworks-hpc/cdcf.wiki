@@ -77,7 +77,7 @@ CAF_TEST_FIXTURE_SCOPE_END()
 
 ## Demo3 测试多个 Actor
 
-CAF 提供了自带配置好的 actor system(sys)， testing scheduler(sched) 的模版 test_coordinator_fixture。其中 sched 对象能追踪节点之间发送的所有消息，供后续测试使用。同时，测试框架为多节点测试也提供了三个新的宏：
+CAF 提供了自带配置好的 actor system(sys)， testing scheduler(sched) 的模版 test_coordinator_fixture。其中 sched 对象能追踪节点之间发送的所有消息，供后续测试使用。同时，测试框架也为多节点测试提供了三个新的宏：
 
 - expect 检测一条 message，检验消息，可以检查消息的发送者，接受者是谁，消息类型，消息内容。如果不存在符合所有期望的消息，则测试会报失败并且直接终止所有测试。
 - allow 和 expect 功能上一样，不同点在于 如果 不存在期望的消息， allow 不会终止测试，而是返回 false。如果存在这样的消息，allow 会返回 true。
