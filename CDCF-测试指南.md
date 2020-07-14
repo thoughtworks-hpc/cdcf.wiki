@@ -1,9 +1,9 @@
 CDCF 测试使用了 CAF 提供的测试框架，其中基本概念有：
 
-- Checks  检察断言语句，返回一个 布尔值
-- Tests 测试单元，包含一个或多个 Checks
+- Checks   检察断言语句，返回一个 布尔值
+- Tests    测试单元，包含一个或多个 Checks
 - Fixtures 测试夹具，为多个测试提供固定的数据域
-- Suite 组织测试结构，多个 Tests 组成一个 Suites
+- Suite    组织测试结构，多个 Tests 组成一个 Suites
 
 > 前三个 Demo 来自于 CAF 官方文档，展示基本用法，后三个 Demo 展示如何集成到我们自己的代码(以杨辉三角为例)。 
 ## Demo1 基本结构
