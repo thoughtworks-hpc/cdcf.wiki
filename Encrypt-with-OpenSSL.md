@@ -1,14 +1,20 @@
-caf provide following free function in `caf::openssl` to support SSL.
+caf provide following free function in `caf::openssl` to support SSL which have same signatures with free function in `caf::io`.
 
 ```
-expected<uint16> open(actor_system&, uint16, const char*, bool)
 expected<uint16> publish(T, uint16, const char*, bool)
 expected<void> unpublish(T x, uint16)
-expected<node_id> connect(actor_system&, std::string host, uint16_t port)
 expected<T> remote_actor<T = actor>(actor_system&, string, uint16)
 ```
 
-To use these functions, you should loading openssl and middleman module first.
+Following free function have no corresponding openssl version.
+
+```
+expected<uint16> open(actor_system&, uint16, const char*, bool)
+expected<node_id> connect(actor_system&, std::string host, uint16_t port)
+```
+## Usage
+
+To use these openssl functions, you should loading openssl and middleman module first.
 
 ```
 CAF_MAIN(caf::io::middleman, caf::openssl::manager)
@@ -17,3 +23,100 @@ CAF_MAIN(caf::io::middleman, caf::openssl::manager)
 And include necessary header files `caf/openssl/all.hpp`.
 
 caf use **Mutual authentication**, client and server both need certificate.
+
+You can use following configuration options to use openssl：
+```
+--openssl.cafile='xxx.ca' // Certification Authority (CA) certificate (PEM-formatted)
+--openssl.certificate='xxx.pem' // certificate for you app (PEM-formatted)
+--openssl.key='xxx.pem' // private key for you app
+
+[optional]--openssl.passphrase='xxx' // passphrase of your private key
+[optional]--openssl.capath='xxx' // path to an OpenSSL-style directory of trusted certificates
+```
+
+## Demo
+server.cpp
+
+```
+#include "caf/all.hpp"
+#include "caf/io/all.hpp"
+#include "caf/openssl/all.hpp"
+
+using namespace caf;
+
+behavior make_pong_behavior() {
+    return {
+            [](int val) -> int {
+                ++val;
+                std::cout << "pong " << val << std::endl;
+                return val;
+            },
+            [](std::string str) {
+                std::cout << "receive msg: " << str << std::endl;
+            }
+    };
+}
+
+void caf_main(actor_system &system) {
+    auto spong = system.spawn(make_pong_behavior);
+    caf::openssl::publish(spong, 50602, "localhost");
+    std::cout << "already publish spong" << std::endl;
+
+    std::string dummy;
+    std::getline(std::cin, dummy);
+}
+
+CAF_MAIN(caf::io::middleman, caf::openssl::manager)
+```
+
+client.cpp
+
+```
+#include "caf/all.hpp"
+#include "caf/io/all.hpp"
+#include "caf/openssl/all.hpp"
+#include <string>
+#include <iostream>
+
+using namespace caf;
+
+void caf_main(actor_system &system) {
+    auto result = caf::openssl::remote_actor(system, "localhost", 50602);
+    if (!result) {
+        std::cout << "connect failed, reason: " << system.render(result.error()) << std::endl;
+        return;
+    }
+    std::cout << "address: " << caf::to_string(result->address()) << std::endl;
+    auto spong = std::move(*result);
+    caf::anon_send(spong, 1);
+    caf::anon_send(spong, "hello");
+
+    std::string dummy;
+    std::getline(std::cin, dummy);
+}
+
+CAF_MAIN(caf::io::middleman, caf::openssl::manager)
+```
+
+run server with:
+
+```
+server --openssl.cafile=docker/openssl/ca-noenc.crt --openssl.certificate=docker/openssl/node1.cert.pem --openssl.key=docker/openssl/node1.key.pem
+```
+
+run client with:
+
+```
+client --openssl.cafile=docker/openssl/ca-noenc.crt --openssl.certificate=docker/openssl/node2.cert.pem --openssl.key=docker/openssl/node1.key.pem
+```
+
+You can find certificate and key files in `docker/openssl` dir in source code.
+
+openssl commands to check infos inside certificate:
+
+```
+openssl x509 -in ca-noenc.crt -text -noout
+```
+
+## Reference
+The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
