@@ -346,22 +346,23 @@ CAF_TEST(yanghui interact) {
   
   /*
   *  一定注意，这行代码要写在触发请求之后，因为实际上，当触发 yanghui 任务的请求发送时，整个任务已经开始
-  *  运行了， sched.run_once() 的作用是类似于 查找历史记录，去获得在跑 yanghui 任务时的请求过程
+  *  运行了， 测试框架下，每个Actor 会把发送的请求 记录到自己的 buffer 中， 后续的 sched.run_once() 的作用是扫描 buffer 查找历史记录
+  *  去获得在跑 yanghui 任务时的请求过程，一直扫描，直到所有请求发送完毕，详见源码
   */
   sched.run_once();
 
   /*
   *   测试代码，这里的 expect 顺序，要严格按照 请求的顺序 书写，不能错位，不能漏过任何中间消息，否则测试
   *   会报匹配失败。例如有整个集群完成某一任务的消息序列为 A B C D E,  expect 的顺序可以为 A B C     
-  *		D E，也可以只测前几个消息 例如 A B C， 但是不可以 A C B D E 或者 A D E 等。
+  *   D E，也可以只测前几个消息 例如 A B C， 但是不可以 A C B D E 或者 A D E 等。
   *   例外情况为：
   *          Request A1 >>
   *        /
   *   root                        <<  Response a1
-  *        \ Request A2 >>                        \
-  *		  																						worker
-  *		 																					 /
-  *		 												   <<  Response a2
+  *        \ Request A2 >>                        \																		 
+  *                                                 worker																 
+  *                                                /
+  *		 	           <<  Response a2
   *
   *  root 发送完 A1 后 马上发送 A2， 它不关心 Response a1 是否在发送 A1 后马上返回， 此时 expect 的
   *  顺序可以为 expect A1 a1 A2 a2， 也可以为 expect A1 A2 a1 a2。
