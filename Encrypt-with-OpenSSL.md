@@ -118,5 +118,28 @@ openssl commands to check infos inside certificate:
 openssl x509 -in ca-noenc.crt -text -noout
 ```
 
+## Demo Script to Generate Self-signed Certiticate
+```
+mkdir private
+mkdir cert
+mkdir csr
+
+openssl genrsa -out private/ca-noenc.key 2048
+openssl req -new -key private/ca-noenc.key -out csr/ca-noenc.csr -subj "/C=US/ST=CA/L=Berkeley/O=ThoughtWorks/OU=HPC/CN=ca"
+openssl x509 -req -days 3650 -in csr/ca-noenc.csr -signkey private/ca-noenc.key -out cert/ca-noenc.crt
+
+openssl genrsa -out private/node1.key.pem 2048
+openssl req -new -key private/node1.key.pem -out csr/node1.csr -subj "/C=US/ST=CA/L=Berkeley/O=ThoughtWorks/OU=HPC/CN=node1"
+openssl x509 -req -in csr/node1.csr -CA cert/ca-noenc.crt -CAkey private/ca-noenc.key -out cert/node1.cert.pem -CAcreateserial -days 3650 -sha256
+
+openssl genrsa -out private/node2.key.pem 2048
+openssl req -new -key private/node2.key.pem -out csr/node2.csr -subj "/C=US/ST=CA/L=Berkeley/O=ThoughtWorks/OU=HPC/CN=node2"
+openssl x509 -req -in csr/node2.csr -CA cert/ca-noenc.crt -CAkey private/ca-noenc.key -out cert/node2.cert.pem -CAcreateserial -days 3650 -sha256
+
+openssl genrsa -out private/node3.key.pem 2048
+openssl req -new -key private/node3.key.pem -out csr/node3.csr -subj "/C=US/ST=CA/L=Berkeley/O=ThoughtWorks/OU=HPC/CN=node3"
+openssl x509 -req -in csr/node3.csr -CA cert/ca-noenc.crt -CAkey private/ca-noenc.key -out cert/node3.cert.pem -CAcreateserial -days 3650 -sha256
+```
+
 ## Reference
 The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
