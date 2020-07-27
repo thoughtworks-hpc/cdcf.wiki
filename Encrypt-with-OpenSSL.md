@@ -142,7 +142,7 @@ openssl x509 -req -in csr/node3.csr -CA cert/ca-noenc.crt -CAkey private/ca-noen
 ```
 
 ## Special Case
-Client will blocking when using `caf::io::remote` while server use `caf::openssl::publish`.
+Client will hangs indefinitely when using `caf::io::remote` while server use `caf::openssl::publish`. [Github Issue](https://github.com/actor-framework/actor-framework/issues/1119)
 
 ## Reference
 The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
