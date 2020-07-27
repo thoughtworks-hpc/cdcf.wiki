@@ -141,5 +141,8 @@ openssl req -new -key private/node3.key.pem -out csr/node3.csr -subj "/C=US/ST=C
 openssl x509 -req -in csr/node3.csr -CA cert/ca-noenc.crt -CAkey private/ca-noenc.key -out cert/node3.cert.pem -CAcreateserial -days 3650 -sha256
 ```
 
+## Special Case
+Client will blocking when using `caf::io::remote` while server use `caf::openssl::publish`.
+
 ## Reference
 The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
