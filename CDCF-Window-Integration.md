@@ -55,8 +55,10 @@ Create Debug and Release CMake profiles:
 CLion Conan Plugin is required：
 ![image](https://github.com/thoughtworks-hpc/cdcf/blob/develop/document/image/conan.png?raw=true)
 
-Go to Conan root directory(e.g. C:\Users\Alex\\.conan\profiles) , create release profile:
 ![image](https://github.com/thoughtworks-hpc/cdcf/blob/develop/document/image/clion_conan.png?raw=true)
+
+Go to Conan root directory(e.g. C:\Users\Alex\\.conan\profiles) , create release profile:
+
 ```properties
 [settings]
 os=Windows
@@ -98,7 +100,7 @@ In Conan plugin, please make sure CMake profiles match the right Conan profiles,
 add_definitions(-D _SILENCE_ALL_CXX17_DEPRECATION_WARNINGS)
 ```
 
-**\#2 Define Windows version**
+**#2 Define Windows version**
 
 ```cmake
 if(WIN32)
@@ -108,7 +110,7 @@ endif()
 
 > In Windows, CMakeLists should define the minimum system version required. In this case, 0x600 means Windows Vista. 
 
-**\#3  .exe suffix for grpc_cpp_plugin **
+**#3 Add .exe suffix for grpc_cpp_plugin **
 
 ```cmake
 if (WIN32)
@@ -141,7 +143,7 @@ const size_t min_thread_num = 4;
 set("scheduler.max-threads", std::max(thread_num, min_thread_num));
 ```
 
-**e.g.  implicit convert const char* to char\***
+**e.g.  implicit convert const char\* to char\***
 
 ```c++
 char argv[][64] = {"scheduler_test", "--threads_proportion=0.52"};
@@ -156,7 +158,7 @@ std::vector<char *> argv{const_cast<char *>("scheduler_test"),
 
 **\#2 Left Value and Right Value** 
 
-**e.g.  std::accumulate(InputIt first, InputIt last, T init) **
+** e.g.  std::accumulate(InputIt first, InputIt last, T init) **
 
 ```c++
 template<class InputIt, class T>
