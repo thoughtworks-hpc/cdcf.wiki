@@ -38,8 +38,7 @@ Visual Studio 2019 Community  [Download_Page](https://docs.microsoft.com/en-us/v
 **Toolchains Configuration**
 
 CLion -> preference -> Build, Execution, Deployment
-
-[image-20200728105831095](/document/image/clion_toolchain.png)
+![image](https://github.com/thoughtworks-hpc/cdcf/blob/develop/document/image/clion_toolchain.png?raw=true)
 
 > note: here amd64 should be chose in order to support Conan x86_64 setting. 
 
