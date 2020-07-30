@@ -125,7 +125,7 @@ endif()
 
 Visual Studio has a series of strict rules for C++,  some common warnings are  listed below:
 
-##### #1 Implicit Conversion
+**#1 Implicit Conversion**
 
 **e.g.  std::max( size_t,  unsigned long )**
 
