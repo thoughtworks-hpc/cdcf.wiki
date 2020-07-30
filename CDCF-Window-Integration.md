@@ -111,7 +111,7 @@ endif()
 
 > In Windows, CMakeLists should define the minimum system version required. In this case, 0x600 means Windows Vista. 
 
-**"#3 Add .exe suffix for grpc_cpp_plugin"**
+**#3 Add .exe suffix for grpc_cpp_plugin**
 
 ```cmake
 if (WIN32)
@@ -159,7 +159,7 @@ std::vector<char *> argv{const_cast<char *>("scheduler_test"),
 
 **\#2 Left Value and Right Value** 
 
-** "e.g. std::accumulate(InputIt first, InputIt last, T init)"**
+**e.g. std::accumulate(InputIt first, InputIt last, T init)**
 
 ```c++
 template<class InputIt, class T>
