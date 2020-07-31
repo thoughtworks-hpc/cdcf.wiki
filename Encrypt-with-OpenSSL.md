@@ -211,7 +211,7 @@ You will catch data like this if using SSL:
 	0x0080:  3f1a 8383 8782 7b37 eb19                 ?.....{7..
 ```
 
-You can not grasp anything readable information this time. `030` in data means using TLS 1.2.
+You can not grasp anything readable information this time. `0303` in data means using TLS 1.2.
 
 ## Reference
 The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
