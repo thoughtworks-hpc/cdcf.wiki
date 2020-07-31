@@ -47,7 +47,7 @@ jobs:
         echo $MY_VAR $FIRST_NAME $MIDDLE_NAME $LAST_NAME.
 ```
 
-GitHub has a  [Official Action Market][https://github.com/marketplace?type=actions] where you can use predefined actions to simplify your work. For example, `actions/setup-node` represents an action from the `github.com/actions/setup-node` repository, which is used to install Node.js. 
+GitHub has a  [Official Action Market](https://github.com/marketplace?type=actions) where you can use predefined actions to simplify your work. For example, `actions/setup-node` represents an action from the `github.com/actions/setup-node` repository, which is used to install Node.js. 
 
 ```
 Different version:
