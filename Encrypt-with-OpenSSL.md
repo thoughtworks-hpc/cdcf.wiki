@@ -6,12 +6,15 @@ expected<void> unpublish(T x, uint16)
 expected<T> remote_actor<T = actor>(actor_system&, string, uint16)
 ```
 
-Following free function have no corresponding openssl version.
+Following free function have no corresponding openssl version. If you want to encrypt, try to avoid using these functions. If you already `publish` actor(s) on one node, you don't need `open`. If you want a `node_id` for remote spawn, you can get it from remote actor handle `actor->node()`.
 
 ```
 expected<uint16> open(actor_system&, uint16, const char*, bool)
 expected<node_id> connect(actor_system&, std::string host, uint16_t port)
 ```
+
+**Don't mix `caf.io` and `caf.openssl`**, If you need encryption, use the openssl module consistently. Once the connections are established, CAF doesn't know whether a connection is encrypted or not and always discards extra connections to nodes it is already connected to.
+
 ## Usage
 
 To use these openssl functions, you should loading openssl and middleman module first.
@@ -141,8 +144,9 @@ openssl req -new -key private/node3.key.pem -out csr/node3.csr -subj "/C=US/ST=C
 openssl x509 -req -in csr/node3.csr -CA cert/ca-noenc.crt -CAkey private/ca-noenc.key -out cert/node3.cert.pem -CAcreateserial -days 3650 -sha256
 ```
 
-## Special Case
-Client will hangs indefinitely when using `caf::io::remote` while server use `caf::openssl::publish`. [Github Issue](https://github.com/actor-framework/actor-framework/issues/1119)
+## Known Issue
+1. Client will hangs indefinitely when using `caf::io::remote` while server use `caf::openssl::publish`. [Github Issue 1119](https://github.com/actor-framework/actor-framework/issues/1119) fix in version: 0.17.6
+2. If you mix `caf.io` and `caf.openssl`, actors communication may be encrypt or plain.[Github Issue 1128](https://github.com/actor-framework/actor-framework/issues/1128)
 
 ## Reference
 The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
