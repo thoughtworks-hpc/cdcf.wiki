@@ -24,7 +24,7 @@ on: push
 jobs:
   # job_id
   my-job:
-  	# job name
+    # job name
     name: My Job
     # running env of job(Currently GitHub supports ubuntu macOS Windows)
     runs-on: ubuntu-latest
