@@ -148,5 +148,70 @@ openssl x509 -req -in csr/node3.csr -CA cert/ca-noenc.crt -CAkey private/ca-noen
 1. Client will hangs indefinitely when using `caf::io::remote` while server use `caf::openssl::publish`. [Github Issue 1119](https://github.com/actor-framework/actor-framework/issues/1119) fix in version: 0.17.6
 2. If you mix `caf.io` and `caf.openssl`, actors communication may be encrypt or plain.[Github Issue 1128](https://github.com/actor-framework/actor-framework/issues/1128)
 
+## Using `tcpdump` to verify communication are encrypt
+
+### Install
+
+#### Debian
+
+```
+apt install tcpdump
+```
+
+### Usage
+First, run your app. I will run `docker-compose -f yanghui_app.yml up -d` as demonstration.
+
+And run `tcpdump` to catch data. I run `tcpdump` with following args.
+
+```
+tcpdump src yanghui_root_v2 and port not 4445 -X
+```
+
+`src yanghui_root_v2` : only catch data send from host `yanghui_root_v2`.
+
+`port not 4445` : ignore data on port 4445 which is gossip in cdcf.
+
+`-X` : display data in hex
+
+You will catch data like this if using non-SSL:
+
+```
+02:29:01.479383 IP 172.29.0.4.47322 > 172.29.0.5.56601: Flags [P.], seq 4731:4788, ack 3985, win 237, options [nop,nop,TS val 2033937571 ecr 110022286], length 57
+	0x0000:  4500 006d 1ba2 4000 4006 c6a5 ac1d 0004  E..m..@.@.......
+	0x0010:  ac1d 0005 b8da dd19 b0ff d48c 40d2 51b3  ............@.Q.
+	0x0020:  8018 00ed 58a3 0000 0101 080a 793b 6ca3  ....X.......y;l.
+	0x0030:  068e ce8e 0200 0000 0000 0019 1000 0000  ................
+	0x0040:  0000 01fe 0000 0000 0000 000e 0000 0000  ................
+	0x0050:  0000 000b 0000 000d 403c 3e2b 4069 3332  ........@<>+@i32
+	0x0060:  2b40 6933 3200 0000 4700 0000 07         +@i32...G....
+```
+
+Flags P: this is a data PUSH.
+
+We can see this in stdout of worker1：
+
+```
+false slow calculator received add task. input a:71 b:7
+```
+
+Number 71 in decimal same as number 47 in hex. And We can see 47 and 07 in the tail of data.
+
+You will catch data like this if using SSL:
+
+```
+02:14:47.988394 IP docker_yanghui_root_v2_1.docker_cdcf.53616 > d8b0af399c61.56601: Flags [P.], seq 9718:9804, ack 8702, win 302, options [nop,nop,TS val 3303185067 ecr 1285104605], length 86
+	0x0000:  4500 008a a468 4000 4006 3dc4 ac1c 0004  E....h@.@.=.....
+	0x0010:  ac1c 0005 d170 dd19 a7b4 b0ea 3c15 e2d9  .....p......<...
+	0x0020:  8018 012e 58be 0000 0101 080a c4e2 9aab  ....X...........
+	0x0030:  4c99 23dd 1703 0300 51c6 152b f9f2 e5a6  L.#.....Q..+....
+	0x0040:  8658 7bd9 af6b cb35 796d 7563 e711 9376  .X{..k.5ymuc...v
+	0x0050:  32dc cde6 08e6 3e76 9ab0 785d b4f1 8c50  2.....>v..x]...P
+	0x0060:  92ad adcc 4d7d 4c61 6541 b132 8f9f 2dfe  ....M}LaeA.2..-.
+	0x0070:  6c13 f571 4522 5206 ea9a 2b15 87da c545  l..qE"R...+....E
+	0x0080:  3f1a 8383 8782 7b37 eb19                 ?.....{7..
+```
+
+You can not grasp anything readable information this time. `030` in data means using TLS 1.2.
+
 ## Reference
 The [serial article](https://www.golinuxcloud.com/tutorial-pki-certificates-authority-ocsp/) will help you know about certificate related terminologies and how to generate self-signed certificate.
