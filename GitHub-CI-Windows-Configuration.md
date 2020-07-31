@@ -13,7 +13,7 @@ GitHub Action Key Concepts：
 
 ## Workflow File
 
-The configuration file of GitHub Action is called Workflow file stored in  .github/workflows directory. Workflow file is YAML file and as long as GitHub finds a `.yml` file in the `.github/workflows` directory, it will automatically run the file. For more detailed , please refer to [Official Document](https://docs.github.com/en/actions).  A simple example Workflow file is shown below:
+The configuration file of GitHub Action is called Workflow file stored in  .github/workflows directory. Workflow file is YAML file and as long as GitHub finds a `.yml` file in the `.github/workflows` directory, it will automatically run the file. For more detailed , please refer to [Official Document](https://docs.github.com/en/actions).  A simple example of Workflow file is shown below:
 
 ```yaml
 # customized name of workflow, default name is as same as filename.
