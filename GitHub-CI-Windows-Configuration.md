@@ -31,7 +31,7 @@ jobs:
     # steps
     steps:
     # name of step 1
-    - name: Checkouta
+    - name: Checkout
     # using predefined actions from GitHub action market
       uses: actions/checkout@master
     # name of step 2
