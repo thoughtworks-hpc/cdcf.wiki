@@ -52,6 +52,7 @@ Create Debug and Release CMake profiles:
 > ACTOR_SYS_ONLY = 1 means in windows we only compile and run ActorSystem without NodeKeeper
 
 **Conan Configuration**
+
 CLion Conan Plugin is required：
 ![image](https://github.com/thoughtworks-hpc/cdcf/blob/develop/document/image/conan.png?raw=true)
 
