@@ -146,7 +146,7 @@ openssl x509 -req -in csr/node3.csr -CA cert/ca-noenc.crt -CAkey private/ca-noen
 
 ## Known Issue
 1. Client will hangs indefinitely when using `caf::io::remote` while server use `caf::openssl::publish`. [Github Issue 1119](https://github.com/actor-framework/actor-framework/issues/1119) fix in version: 0.17.6
-2. If you mix `caf.io` and `caf.openssl`, actors communication may be encrypt or plain.[Github Issue 1128](https://github.com/actor-framework/actor-framework/issues/1128)
+2. If you mix `caf.io` and `caf.openssl`, actors communication may be encrypt or plain. You can try using `demo/openssl`. [Github Issue 1128](https://github.com/actor-framework/actor-framework/issues/1128)
 
 ## Using `tcpdump` to verify communication are encrypt
 
