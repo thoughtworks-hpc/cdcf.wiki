@@ -30,7 +30,7 @@ The following cli example show how to input the config defined in previous chapt
 test_program --port=8088 --host=localhost666 --server-mode
 ```
 
---server-mode is bool type data, so we need not give it a value. if cli parameters have "--server-mode" mean it is true value, otherwise it's false.
+if cli parameters have "--server-mode" mean it is true value, otherwise it's false. CAF bool option do not support argument in CLI, so it will complain if you input `--server-mode=true` or `--server-mode=false`.
 
 We also can use cli in short parameters as below:
 
