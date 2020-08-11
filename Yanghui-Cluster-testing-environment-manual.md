@@ -25,6 +25,15 @@ $ sh cdcf/deployment/trigger_github_deploy_workflow.sh {username:personal_access
 
 You can check the status of the 'Publish, deploy and run Docker image' workflow from [Github Actions](https://github.com/thoughtworks-hpc/cdcf/actions).
 
+### Deploy and run Yanghui Cluster App automatically
+
+Yanghui Cluster App can be triggered automatically by certain Github event, for example,  you can change the [workflow_dispatch] which is currently used by Github trigger to [[push]](https://docs.github.com/en/actions/reference/events-that-trigger-workflows) in cdcf/.github/workflows/publish_and_deploy_image.yml:
+
+```yaml
+name: 'Publish, deploy and run Docker image'
+on: [workflow_dispatch]
+```
+
 ### Deploy and run Yanghui Cluster App manually
 
 You can also deploy and run Yanghui Cluster App without Github trigger by running the script: 
@@ -227,4 +236,3 @@ Follow the directions in the URL:
 https://github.com/thoughtworks-hpc/cdcf/settings/actions/add-new-runner
 
 After setup, remember to refer to the newly installed self-hosted runner in the workflow of cdcf/.github/workflows/publish_and_deploy_image.yml.
-
