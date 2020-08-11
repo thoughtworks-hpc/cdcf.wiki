@@ -23,7 +23,7 @@ Logger Initialization will read following config:
 4. log_no_display_filename_and_line_num: whether display filename and line num in log
 5. log_level: log level, default: info
 6. no_log_to_console：whether print to console
-7. print-ping-log: whether print ping log, default: false
+7. print-ping-log(node keeper only): whether print ping log, default: false
 
 Logger print to console per default, print to file if you provide `log_file` in config and enable rotating if you provide `log_file`, `log_file_size` and `log_file_num`.
 
