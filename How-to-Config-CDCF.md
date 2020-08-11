@@ -4,14 +4,14 @@ CDCF configures applications at startup using an cdcf_config or a user-defined s
 The following code example how to define the config struct in code
 
 ```C++
-class test_config :public cdcf_config{
+class TestConfig :public CDCFConfig{
 
 public:
     uint16_t my_port = 0;
     std::string my_host = "localhost";
     bool my_server_mode = false;
 
-    test_config() {
+    TestConfig() {
         opt_group{custom_options_, "global"}
                 .add(my_port, "port,p", "set port")
                 .add(my_host, "host,H", "set node (ignored in server mode)")
