@@ -198,6 +198,17 @@ There's also a script 'stop_elk.sh' to stop ELK in the same folder.
 
 #### Deploy and start filebeat
 
+Configure filebeat:
+
+Inside cdcf/deployment/ansible_playbook/filebeat_config.yml, change the placeholder to your actual elk node ip address:
+
+```yaml
+setup.kibana:
+  host: "{elk_node_ip_address}:5601"
+output.logstash:
+  hosts: ["{elk_node_ip_address}:5044"]
+```
+
 Deploy filebeat to all nodes in the Yanghui Cluster to collect logs generated in /tmp/log/:
 
 ```shell
@@ -216,3 +227,4 @@ Follow the directions in the URL:
 https://github.com/thoughtworks-hpc/cdcf/settings/actions/add-new-runner
 
 After setup, remember to refer to the newly installed self-hosted runner in the workflow of cdcf/.github/workflows/publish_and_deploy_image.yml.
+
