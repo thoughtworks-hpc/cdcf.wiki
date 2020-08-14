@@ -361,10 +361,10 @@ CAF_TEST(yanghui interact) {
   *          Request A1 >>
   *        /
   *   root                        <<  Response a1
-  *        \ Request A2 >>                        \
-  *		  																						worker
-  *		 																					 /
-  *		 												   <<  Response a2
+  *        \ Request A2 >>                        \																			
+  *                                                 worker																 
+  *                                               /
+  *		                  <<  Response a2
   *
 	* Root sends A2 immediately after sending A1. and root doesn’t care whether Response a1 returns after sending A1 immediately or 
 	* not. In this case, expect order can be expect A1 a1 A2 a2 or A1 A2 a1 a2 but can not be A1 A2 a2 a1 etc.
