@@ -113,8 +113,8 @@ struct ping_pong_fixture : test_coordinator_fixture<> {
   ping_pong_fixture() {
     // spawn Pong actor.
     pong_actor = sys.spawn(pong);
-    // In this project, caf version is 0.17.3 which the run function actually do nothing. CAF test framework still
-    //has some issues, you can ignore run.
+    // In this project, caf version is 0.17.3 which the run function actually do nothing. 
+    // CAF test framework still has some issues, you can ignore run.
     run();
   }
 };
