@@ -113,7 +113,8 @@ struct ping_pong_fixture : test_coordinator_fixture<> {
   ping_pong_fixture() {
     // spawn Pong actor.
     pong_actor = sys.spawn(pong);
-    // In this project, caf version is 17.3 which the run function actually do nothing. CAF test framework is not yet complete. You 		// can ignore run
+    // In this project, caf version is 17.3 which the run function actually do nothing. CAF test framework is not yet complete. You 		 
+    // can ignore run
     run();
   }
 };
@@ -366,8 +367,8 @@ CAF_TEST(yanghui interact) {
   *                                               /
   *		                  <<  Response a2
   *
-	* Root sends A2 immediately after sending A1. and root doesn’t care whether Response a1 returns after sending A1 immediately or 
-	* not. In this case, expect order can be expect A1 a1 A2 a2 or A1 A2 a1 a2 but can not be A1 A2 a2 a1 etc.
+  * Root sends A2 immediately after sending A1. and root doesn’t care whether Response a1 returns after sending A1 immediately or 
+  * not. In this case, expect order can be expect A1 a1 A2 a2 or A1 A2 a1 a2 but can not be A1 A2 a2 a1 etc.
   *
   */
   expect((std::vector<std::vector<int>>),
@@ -391,9 +392,9 @@ CAF_TEST(yanghui interact) {
   expect((std::vector<int>), from(yanghui_count_path_)
                                  .to(yanghui_get_min_)
                                  .with(std::vector<int>{14, 13, 17}));
-	/*
-	*  note: expect( ... with( )) uses == to check equals so when use custom type, you need overload ==
-	*/
+  /*
+  *  note: expect( ... with( )) uses == to check equals so when use custom type, you need overload ==
+  */
   NumberCompareData number_compare;
   number_compare.numbers = {14, 13, 17};
   number_compare.index = 0;
