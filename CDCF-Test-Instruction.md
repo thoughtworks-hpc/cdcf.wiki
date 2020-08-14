@@ -302,10 +302,10 @@ caf::behavior test_end_actor(caf::event_based_actor* self) {
 };
 
 /*
-*  note: in complex scenario, test_coordinator_fixture<> need a config parameter(yanghui_config.h)，config defined 
-*  customed actor type: add_actor_type("calculator", calculator_fun)，if you did not import config，it will use default
-*  config, in some complex scenario, test can not spawn the right object, thus test will stoped by timeout because can not receive 
-*  message 
+*  note: in complex scenario, test_coordinator_fixture<> need a config parameter(yanghui_config.h)，
+*  config defined customized actor type: add_actor_type("calculator", calculator_fun)，if you did not import config，
+*  it will use default config, in some complex scenario, test can not spawn the right object, thus test will stoped 
+*  by timeout because can not receive message.
 */
 struct yanghui_fixture : test_coordinator_fixture<config> {
   actor counter_;
@@ -348,16 +348,18 @@ CAF_TEST(yanghui interact) {
   sender->send(yanghui_count_path_, kYanghuiTestData);
   
   /*
-  * Be sure that this code should be written after the trigger request, because in fact, when the request is sent, the entire task     
-  * has already started and finished,  sched.run_once() is to trace history log to obtain the request process
+  * Be sure that this code should be written after the trigger request, because in fact, when the request
+  * is sent, the entire task has already started and finished,  sched.run_once() is to trace history log 
+  * to obtain the request process.
   */
   sched.run_once();
 
   /*
-  * The test code, the expect order here, must be written in strict accordance with the order of the request. It cannot be 
-  * misplaced or missed any intermediate messages, otherwise the test the matching failure will be reported. 
-  * For example, the message sequence for the entire cluster to complete a task is A B C D E, and the order of expect can be A B C
-  * D E, it is also possible to measure only the first few messages such as A B C, but not A D E or A C B D E .
+  * The test code, the expect order here, must be written in strict accordance with the order of the 
+  * request. It cannot be misplaced or missed any intermediate messages, otherwise the test the 
+  * matching failure will be reported. For example, the message sequence for the entire cluster to 
+  * complete a task is A B C D E, and the order of expect can be A B C D E, it is also possible to 
+  * measure only the first few messages such as A B C, but not A D E or A C B D E.
   * One exception is:
   *          Request A1 >>
   *        /
@@ -367,9 +369,9 @@ CAF_TEST(yanghui interact) {
   *                                               /
   *		                  <<  Response a2
   *
-  * Root sends A2 immediately after sending A1. and root doesn’t care whether Response a1 returns after sending A1 immediately or 
-  * not. In this case, expect order can be expect A1 a1 A2 a2 or A1 A2 a1 a2 but can not be A1 A2 a2 a1 etc.
-  *
+  * Root sends A2 immediately after sending A1. and root doesn’t care whether Response a1 returns 
+  * after sending A1 immediately or not. In this case, expect order can be expect A1 a1 A2 a2 or 
+  * A1 A2 a1 a2 but can not be A1 A2 a2 a1 etc.
   */
   expect((std::vector<std::vector<int>>),
          from(test_init).to(yanghui_count_path_).with(kYanghuiTestData));
